@@ -68,11 +68,16 @@
       const row = document.createElement("div");
       row.className = `hanging-row hanging-row--${direction}`;
 
-      // Decorative curved string wire & tiny warm fairy lights
+      // Decorative draped silk ribbon cloth, wire & tiny warm fairy lights
+      const cloth = document.createElement("div");
+      cloth.className = "hanging-cloth-drape";
+      cloth.setAttribute("aria-hidden", "true");
+      row.appendChild(cloth);
+
       const wire = document.createElement("div");
       wire.className = "hanging-wire";
       wire.setAttribute("aria-hidden", "true");
-      const bulbCount = 12;
+      const bulbCount = 14;
       for (let b = 0; b < bulbCount; b++) {
         const bulb = document.createElement("span");
         bulb.className = "fairy-bulb";
@@ -221,18 +226,56 @@
     }
 
     function init(config) {
-      photos = (config.gallery && config.gallery.photos) || [];
+      // Make a copy so live uploads never mutate original config array unexpectedly
+      photos = ((config.gallery && config.gallery.photos) || []).slice();
       const hangingEl = document.getElementById("gallery-hanging");
       const gridEl = document.getElementById("gallery-grid");
       const countBadge = document.getElementById("gallery-count-pill");
+      const uploadInput = document.getElementById("gallery-upload-input");
       if (!gridEl) return;
 
-      if (countBadge) {
-        countBadge.textContent = `${photos.length} ${photos.length === 1 ? "photo" : "photos"} • Unlimited scrapbook`;
+      function refreshGallery() {
+        if (countBadge) {
+          countBadge.textContent = `${photos.length} ${photos.length === 1 ? "photo" : "photos"} • Unlimited 3D Gallery`;
+        }
+        if (hangingEl) renderHangingStrings(hangingEl);
+        renderGrid(gridEl);
       }
 
-      if (hangingEl) renderHangingStrings(hangingEl);
-      renderGrid(gridEl);
+      refreshGallery();
+
+      // Unlimited live photo uploads (client-side preview)
+      if (uploadInput) {
+        uploadInput.addEventListener("change", (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
+          if (!files.length) return;
+          files.forEach((file) => {
+            const url = URL.createObjectURL(file);
+            const num = photos.length + 1;
+            const cleanName = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+            photos.push({
+              src: url,
+              label: `Added Photo ${num}`,
+              dateLabel: `Memory ${String(num).padStart(2, "0")}`,
+              caption: cleanName || "A newly added memory ✨",
+              rotation: Number(((Math.random() - 0.5) * 6.5).toFixed(1))
+            });
+          });
+          refreshGallery();
+          window.BirthdayUtils.AudioEngine.playSfx("open");
+          window.BirthdayUtils.Confetti.burst({
+            x: window.innerWidth / 2,
+            y: window.innerHeight * 0.35,
+            count: 28,
+            theme: "shimmer",
+            spread: 7
+          });
+          window.BirthdayUtils.showToast(
+            `Added ${files.length} ${files.length === 1 ? "photo" : "photos"} to the 3D gallery! ✨`
+          );
+          uploadInput.value = "";
+        });
+      }
 
       // View switchers (Hanging Strings / Scrapbook Grid / Timeline View)
       const tabs = {

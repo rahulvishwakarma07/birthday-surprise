@@ -407,3 +407,17 @@
     transform: translate(calc(-50% + var(--gx, 0px)), var(--gy, -100px)) scale(1.25) rotate(var(--gr, 20deg));
   }
 }
+
+@keyframes clothSway3D {
+  from {
+    transform: rotateY(-7deg) rotateX(2deg) rotateZ(calc(var(--tilt, 0deg) - 1.4deg));
+  }
+  to {
+    transform: rotateY(7deg) rotateX(-1.5deg) rotateZ(calc(var(--tilt, 0deg) + 1.4deg));
+  }
+}
+
+@keyframes orbPulse {
+  from { transform: scale(0.88) rotate(-6deg); opacity: 0.8; }
+  to { transform: scale(1.12) rotate(6deg); opacity: 1; }
+}

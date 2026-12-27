@@ -32,6 +32,37 @@
     <div class="loader-bar"><div class="loader-bar-fill"></div></div>
   </div>
 
+  <!-- Private QR / Code Access Gate -->
+  <div class="privacy-gate" id="privacy-gate" role="dialog" aria-modal="true" aria-label="Private birthday invitation access">
+    <div class="privacy-card">
+      <div class="privacy-emblem" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="66" height="66">
+          <circle cx="40" cy="40" r="36" fill="rgba(255,244,248,0.9)" stroke="#dfa864" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <rect x="27" y="36" width="26" height="20" rx="5" fill="#e57f9f"/>
+          <path d="M32 36V29C32 24.5 35.6 21 40 21C44.4 21 48 24.5 48 29V36" fill="none" stroke="#c8934e" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="40" cy="45" r="2.8" fill="#fffaf5"/>
+        </svg>
+      </div>
+      <span class="eyebrow" style="margin-bottom:0.65rem;">Private Keepsake</span>
+      <h2 class="privacy-title">Reserved Just for Sakshi</h2>
+      <p class="privacy-sub">
+        Scan the private QR code on your birthday card, or enter your secret invitation code below to unlock this little world.
+      </p>
+      <form class="privacy-form" id="privacy-gate-form" autocomplete="off">
+        <label for="privacy-code-input" class="sr-only">Invitation code</label>
+        <input
+          type="password"
+          id="privacy-code-input"
+          class="privacy-input"
+          placeholder="Enter invitation code"
+          required
+        />
+        <button type="submit" class="btn-primary privacy-submit">Unlock Surprise ✨</button>
+      </form>
+      <p class="privacy-error" id="privacy-error" role="alert"></p>
+    </div>
+  </div>
+
   <!-- Custom Desktop Cursor -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
@@ -309,7 +340,7 @@
 
         <div class="gallery-toolbar" role="tablist" aria-label="Gallery layout">
           <button type="button" class="gallery-tab is-active" id="tab-hanging" role="tab" aria-selected="true">
-            Hanging Strings
+            3D Hanging Cloth
           </button>
           <button type="button" class="gallery-tab" id="tab-scrapbook" role="tab" aria-selected="false">
             Scrapbook Grid
@@ -317,6 +348,10 @@
           <button type="button" class="gallery-tab" id="tab-timeline" role="tab" aria-selected="false">
             Timeline View
           </button>
+          <label class="gallery-upload-btn" for="gallery-upload-input" title="Add unlimited photos from your device">
+            + Add Photos
+          </label>
+          <input type="file" id="gallery-upload-input" accept="image/*" multiple hidden />
         </div>
 
         <div class="gallery-hanging" id="gallery-hanging" aria-label="Photos hanging on decorative fairy-light strings"></div>
@@ -505,14 +540,43 @@
 
         <div class="btn-row">
           <button type="button" class="btn-primary" data-goto="10">
+            Receive Divine Blessings →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: SACRED SPIRITUAL BLESSINGS SANCTUARY -->
+    <section class="screen screen--blessings" id="screen-10" aria-label="Divine Blessings Sanctuary">
+      <div class="screen-inner">
+        <span class="eyebrow eyebrow--sacred" id="blessings-eyebrow">With Grace &amp; Devotion</span>
+        <h2 class="display-title blessings-title" id="blessings-heading">Divine Blessings for Your New Year</h2>
+        <p class="lead-copy" id="blessings-subtitle">
+          Light the diyas and tap each sacred card to receive heartfelt prayers and timeless grace for Sakshi's journey ahead.
+        </p>
+
+        <div class="deities-grid" id="deities-grid"></div>
+
+        <div class="blessing-detail-panel" id="blessing-detail-panel" aria-live="polite">
+          <span class="blessing-mantra-lg">ॐ शुभं करोति कल्याणम्</span>
+          <p class="blessing-body">Tap any sacred emblem above to receive a gentle birthday prayer and temple bell chime.</p>
+        </div>
+
+        <div class="diya-sanctuary-card">
+          <div class="candle-status-pill" id="diya-status-pill">Tap each diya to light a prayer: 0 / 5</div>
+          <div class="diya-tray" id="diya-tray" aria-label="Interactive birthday diyas"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="11">
             One Last Surprise →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 10: THE FINAL SURPRISE -->
-    <section class="screen screen--finale" id="screen-10" aria-label="The Final Surprise">
+    <!-- SCREEN 11: THE FINAL SURPRISE -->
+    <section class="screen screen--finale" id="screen-11" aria-label="The Final Surprise">
       <div class="screen-inner screen-inner--narrow">
         <div class="finale-card">
           <div class="finale-cake-emblem" aria-hidden="true">
@@ -590,6 +654,17 @@
         <path d="M9 18l6-6-6-6"></path>
       </svg>
     </button>
+  </div>
+
+  <!-- Full-Screen Cinematic 3D Gift Reveal Modal -->
+  <div class="gift-modal" id="gift-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gift surprise reveal">
+    <div class="gift-modal-backdrop" aria-hidden="true"></div>
+    <button type="button" class="lightbox-close" id="gift-modal-close" aria-label="Close gift reveal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <div class="gift-modal-stage" id="gift-modal-inner"></div>
   </div>
 
   <!-- Toast -->

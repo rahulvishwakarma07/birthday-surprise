@@ -3466,3 +3466,541 @@ body.night-mode .night-moon {
 .finale-cursor {
   background: #f9d8a7;
 }
+
+/* ==========================================================================
+   MAGICAL 3D, PRIVACY GATE, CINEMATIC GIFTS & SACRED BLESSINGS STYLES
+   ========================================================================== */
+
+/* Lock state while behind private QR/code gate */
+body.is-locked {
+  overflow: hidden !important;
+}
+
+.privacy-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(252, 224, 234, 0.98) 0%, transparent 48%),
+    radial-gradient(circle at 82% 82%, rgba(226, 214, 252, 0.98) 0%, transparent 48%),
+    linear-gradient(160deg, #fffaf6 0%, #fdeef3 50%, #f1eafc 100%);
+  transition: opacity 0.85s var(--ease-silk), visibility 0.85s var(--ease-silk), transform 0.85s var(--ease-silk);
+}
+
+.privacy-gate.is-unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.privacy-card {
+  width: min(440px, 100%);
+  padding: clamp(2rem, 5vw, 2.75rem) clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 30px;
+  background: rgba(255, 253, 250, 0.88);
+  border: 1.5px solid rgba(217, 164, 102, 0.35);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 32px 80px rgba(96, 52, 77, 0.16);
+  text-align: center;
+}
+
+.privacy-emblem {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+  animation: floatGentle 3.8s ease-in-out infinite;
+}
+
+.privacy-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.5vw, 2.35rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.privacy-sub {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 1.4rem;
+}
+
+.privacy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.privacy-form.is-shake {
+  animation: jarShake 0.48s ease;
+}
+
+.privacy-input {
+  width: 100%;
+  padding: 0.86rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(224, 114, 148, 0.28);
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.98rem;
+  letter-spacing: 0.1em;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.privacy-input:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(224, 114, 148, 0.16);
+}
+
+.privacy-submit {
+  width: 100%;
+}
+
+.privacy-error {
+  margin-top: 0.7rem;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--rose-deep);
+}
+
+/* Smooth 3D Tilt Base */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.26s ease, box-shadow 0.32s ease;
+}
+
+/* 3D Hanging-Cloth Gallery Enhancements */
+.gallery-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  background: rgba(255, 240, 246, 0.95);
+  border: 1px dashed rgba(224, 114, 148, 0.55);
+  cursor: pointer;
+  transition: all 0.24s ease;
+}
+
+.gallery-upload-btn:hover {
+  background: #fff;
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+.hanging-row {
+  perspective: 1400px;
+}
+
+.hanging-cloth-drape {
+  position: absolute;
+  top: 0;
+  left: -4%;
+  right: -4%;
+  height: 52px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 250, 0.65) 0%,
+    rgba(249, 214, 228, 0.32) 55%,
+    rgba(229, 217, 250, 0.08) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.58);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hanging-row--rtl .hanging-cloth-drape {
+  background: linear-gradient(
+    180deg,
+    rgba(245, 240, 255, 0.62) 0%,
+    rgba(226, 214, 252, 0.32) 55%,
+    rgba(255, 232, 206, 0.08) 100%
+  );
+}
+
+.polaroid-card--hanging {
+  box-shadow: 0 20px 38px rgba(96, 52, 77, 0.16), 0 4px 10px rgba(96, 52, 77, 0.08);
+  animation: clothSway3D 5.2s ease-in-out infinite alternate;
+}
+
+.polaroid-card--hanging .polaroid-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, transparent 40%, rgba(255, 240, 220, 0.14) 100%);
+  pointer-events: none;
+}
+
+/* Suspenseful Jar Mystery Orb */
+.jar-btn.is-glowing-jar .jar-glass {
+  box-shadow:
+    inset 0 0 36px rgba(255, 224, 150, 0.8),
+    0 0 48px rgba(244, 180, 204, 0.72);
+}
+
+.mystery-orb {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf2 0%, #f9c8da 55%, #c5aff4 100%);
+  box-shadow: 0 0 28px rgba(244, 180, 204, 0.8), 0 0 48px rgba(244, 212, 146, 0.6);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  animation: orbPulse 0.7s ease-in-out infinite alternate;
+}
+
+/* Full-Screen Cinematic 3D Gift Reveal Modal */
+.gift-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.gift-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(164, 108, 168, 0.36) 0%, rgba(28, 18, 38, 0.86) 65%);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+
+.gift-modal-stage {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at top center, rgba(255, 240, 246, 0.85), transparent 58%),
+    linear-gradient(160deg, #fffdf9 0%, #fff4f8 52%, #f4eeff 100%);
+  border: 1.5px solid rgba(217, 164, 102, 0.45);
+  box-shadow: 0 36px 96px rgba(10, 6, 20, 0.45), 0 0 60px rgba(244, 198, 142, 0.25);
+  text-align: center;
+  transform: perspective(1200px) scale(0.9) rotateX(10deg);
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.gift-modal.is-open .gift-modal-stage {
+  transform: perspective(1200px) scale(1) rotateX(0deg);
+}
+
+.gift-suspense-stage {
+  padding: 2.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-suspense-orb {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e2, #f6c4d6);
+  box-shadow: 0 0 42px rgba(244, 198, 130, 0.72);
+  display: grid;
+  place-items: center;
+  font-size: 2.7rem;
+  animation: giftIdleBounce 0.45s ease-in-out infinite;
+}
+
+.gift-cinematic-content {
+  animation: popBounce 0.58s var(--ease-spring) both;
+}
+
+.gift-scroll-sheet {
+  margin-top: 0.6rem;
+  padding: 1.4rem 1.35rem;
+  border-radius: 18px;
+  background: #fffdf7;
+  border: 1px dashed rgba(217, 164, 102, 0.55);
+  font-family: var(--font-hand);
+  font-size: 1.52rem;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.compliment-deck-card {
+  width: 100%;
+  padding: 1.8rem 1.5rem;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #ffffff 0%, #f5f0ff 100%);
+  border: 1.5px solid rgba(148, 120, 209, 0.35);
+  box-shadow: 0 18px 38px rgba(105, 72, 162, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.compliment-deck-card:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.deck-counter {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+}
+
+.deck-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.deck-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Sacred Spiritual Blessings Sanctuary (Screen 10) */
+body.blessings-mode {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 224, 174, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 82% 20%, rgba(249, 206, 222, 0.68) 0%, transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(214, 198, 248, 0.55) 0%, transparent 50%),
+    linear-gradient(170deg, #fffaf1 0%, #fdeee6 48%, #f2eafb 100%);
+}
+
+.eyebrow--sacred {
+  color: #a66a28;
+  border-color: rgba(217, 164, 102, 0.45);
+  background: rgba(255, 250, 236, 0.85);
+}
+
+.blessings-title {
+  background: linear-gradient(120deg, #9f5d24 0%, #c9863a 42%, #be4d73 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.deities-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.9rem;
+}
+
+.deity-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.5rem 1rem 1.25rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.88), rgba(255, 242, 232, 0.82));
+  border: 1.5px solid rgba(217, 164, 102, 0.35);
+  box-shadow: 0 14px 34px rgba(138, 92, 52, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.deity-card:hover,
+.deity-card.is-blessed {
+  border-color: rgba(217, 152, 72, 0.78);
+  box-shadow: 0 18px 42px rgba(204, 138, 66, 0.22), 0 0 28px rgba(255, 224, 150, 0.45);
+}
+
+.deity-halo {
+  position: absolute;
+  top: 10px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 146, 0.55) 0%, transparent 72%);
+  opacity: 0.3;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.deity-card.is-blessed .deity-halo,
+.deity-card:hover .deity-halo {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.deity-emblem {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.25rem;
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.deity-name {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #5b3828;
+}
+
+.deity-role {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.deity-mantra {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a86b2b;
+  letter-spacing: 0.04em;
+}
+
+.blessing-detail-panel {
+  width: min(760px, 100%);
+  margin-top: 1.5rem;
+  padding: 1.5rem clamp(1.3rem, 4vw, 2.2rem);
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fffdf7 0%, #fff4eb 100%);
+  border: 1px solid rgba(217, 164, 102, 0.42);
+  box-shadow: 0 16px 40px rgba(138, 92, 52, 0.12);
+}
+
+.blessing-detail-panel.is-visible {
+  animation: popBounce 0.55s var(--ease-spring) both;
+}
+
+.blessing-mantra-lg {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #b46e26;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.06em;
+}
+
+.blessing-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #4f2f25;
+  margin-bottom: 0.45rem;
+}
+
+.blessing-body {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* Interactive Earthen Diya Tray */
+.diya-sanctuary-card {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.diya-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.35rem;
+  padding: 0.9rem 1.4rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 251, 242, 0.72);
+  border: 1px solid rgba(217, 164, 102, 0.32);
+}
+
+.diya-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.diya-btn:hover {
+  transform: translateY(-3px);
+}
+
+.diya-flame-wrap {
+  position: relative;
+  width: 22px;
+  height: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -4px;
+}
+
+.diya-glow {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 206, 98, 0.72), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.diya-flame {
+  width: 11px;
+  height: 21px;
+  border-radius: 50% 50% 35% 35% / 70% 70% 30% 30%;
+  background: radial-gradient(circle at 50% 72%, #fffdf0 0%, #ffe066 42%, #ff9330 85%);
+  box-shadow: 0 0 12px rgba(255, 184, 72, 0.85);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-spring), opacity 0.3s ease;
+  transform-origin: bottom center;
+}
+
+.diya-btn.is-lit .diya-flame {
+  transform: scale(1);
+  opacity: 1;
+  animation: flameFlicker 0.8s ease-in-out infinite alternate;
+}
+
+.diya-btn.is-lit .diya-glow {
+  opacity: 1;
+  animation: flameAura 1.1s ease-in-out infinite alternate;
+}
+
+.diya-bowl {
+  width: 44px;
+  height: 17px;
+  border-radius: 4px 4px 22px 22px;
+  background: linear-gradient(180deg, #d88a4c 0%, #a5582d 100%);
+  border-top: 2px solid #f0b97e;
+  box-shadow: 0 5px 12px rgba(120, 62, 32, 0.25);
+}

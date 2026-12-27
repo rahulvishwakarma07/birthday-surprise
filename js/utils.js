@@ -574,6 +574,16 @@
       } else if (type === "soft") {
         tone(392, 0, 0.2, "sine", vol * 0.45);
         tone(349.23, 0.1, 0.26, "sine", vol * 0.4);
+      } else if (type === "bell") {
+        // Serene harmonic brass temple bell
+        tone(528, 0, 2.2, "sine", vol * 0.72);
+        tone(1056, 0, 1.4, "sine", vol * 0.28);
+        tone(1584, 0, 0.9, "triangle", vol * 0.12);
+      } else if (type === "drumroll") {
+        tone(330, 0, 0.14, "sine", vol * 0.35);
+        tone(392, 0.12, 0.14, "sine", vol * 0.4);
+        tone(493.88, 0.24, 0.16, "sine", vol * 0.45);
+        tone(587.33, 0.36, 0.22, "sine", vol * 0.5);
       }
     }
 
@@ -592,12 +602,60 @@
     return { init, play, pause, toggle, setVolume, toggleSfx, playSfx, subscribe, onBeat, getState };
   })();
 
+  /* ------------------------------------------------------------------------
+     Smooth 3D Pointer Parallax & Card Tilt Engine (Zero External Dependencies)
+     ------------------------------------------------------------------------ */
+  function initParallax3D() {
+    if (prefersReducedMotion) return;
+    const isFine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    if (!isFine) return;
+
+    const ambient = document.getElementById("ambient-layer");
+    let targetX = 0;
+    let targetY = 0;
+    let currX = 0;
+    let currY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      const card = e.target.closest(".tilt-3d, .gift-slot, .deity-card");
+      if (card) {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--rx", `${(-py * 8).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(px * 9).toFixed(2)}deg`);
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseout", (e) => {
+      const card = e.target.closest(".tilt-3d, .gift-slot, .deity-card");
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      }
+    });
+
+    function tickParallax() {
+      currX += (targetX - currX) * 0.06;
+      currY += (targetY - currY) * 0.06;
+      if (ambient) {
+        ambient.style.transform = `translate3d(${(-currX * 14).toFixed(2)}px, ${(-currY * 10).toFixed(2)}px, 0)`;
+      }
+      requestAnimationFrame(tickParallax);
+    }
+    requestAnimationFrame(tickParallax);
+  }
+
   window.BirthdayUtils = {
     prefersReducedMotion,
     showToast,
     getDateGreeting,
     initAmbient,
     initCustomCursor,
+    initParallax3D,
     Confetti,
     AudioEngine
   };

@@ -423,7 +423,11 @@
       if (charName) charName.textContent = "Tap the jar to meet all 5 cute buddies!";
     }
 
+    let isDrawingJar = false;
+
     function pullNote() {
+      if (isDrawingJar) return;
+      isDrawingJar = true;
       if (pool.length === 0) refillPool();
       const noteIdx = pool.pop();
       const charIdx = pickRandomCharacter();
@@ -435,21 +439,44 @@
 
       jarBtn.classList.remove("is-shaking");
       void jarBtn.offsetWidth;
-      jarBtn.classList.add("is-shaking");
+      jarBtn.classList.add("is-shaking", "is-glowing-jar");
+      if (pullBtn) pullBtn.disabled = true;
 
-      AudioEngine.playSfx("chime");
+      // Stage 1: Suspense shake + soft ascending chime + mystery orb preview
+      AudioEngine.playSfx("drumroll");
+      if (badgeEl) badgeEl.textContent = "Magic swirling inside...";
+      if (charName) charName.textContent = "Opening a mystery toy & message...";
+      if (charStage) {
+        charStage.innerHTML = `<div class="mystery-orb" aria-hidden="true"><span>✨</span></div>`;
+      }
+      if (quoteEl) {
+        quoteEl.textContent = "Hold on... something sweet is floating out for you.";
+      }
+
       const rect = jarBtn.getBoundingClientRect();
       Confetti.burst({
         x: rect.left + rect.width / 2,
         y: rect.top + 36,
-        count: 20,
-        theme: "stars",
-        spread: 5.5
+        count: 14,
+        theme: "shimmer",
+        spread: 4.5
       });
 
+      // Stage 2: Ta-da reveal!
       setTimeout(() => {
-        renderEntry(entry, `Little Note #${history.length}`);
-      }, 170);
+        jarBtn.classList.remove("is-glowing-jar");
+        AudioEngine.playSfx("open");
+        Confetti.burst({
+          x: rect.left + rect.width / 2,
+          y: rect.top + 18,
+          count: 34,
+          theme: "hearts",
+          spread: 7.5
+        });
+        renderEntry(entry, `Surprise Toy & Note #${history.length}`);
+        if (pullBtn) pullBtn.disabled = false;
+        isDrawingJar = false;
+      }, 780);
     }
 
     jarBtn.addEventListener("click", pullNote);
@@ -495,6 +522,9 @@
     const grid = document.getElementById("gifts-grid");
     const revealBox = document.getElementById("gift-reveal-box");
     const counterEl = document.getElementById("gifts-counter");
+    const modal = document.getElementById("gift-modal");
+    const modalInner = document.getElementById("gift-modal-inner");
+    const modalClose = document.getElementById("gift-modal-close");
     if (!grid || !revealBox) return;
 
     const gifts = config.gifts || [];
@@ -508,6 +538,114 @@
             : `Gifts unwrapped: ${opened.size} / ${gifts.length}`;
       }
     }
+
+    function closeGiftModal() {
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openCinematicGiftModal(gift) {
+      if (!modal || !modalInner) {
+        showGiftContent(gift);
+        return;
+      }
+
+      const illustration = GIFT_ILLUSTRATIONS[gift.effect] || GIFT_ILLUSTRATIONS.hearts;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      // Suspense phase before grand reveal
+      modalInner.innerHTML = `
+        <div class="gift-suspense-stage">
+          <div class="gift-suspense-orb"><span>🎁</span></div>
+          <p class="hand-note" style="margin-top:0.8rem;">Untying the golden ribbon...</p>
+        </div>
+      `;
+      AudioEngine.playSfx("drumroll");
+
+      setTimeout(() => {
+        AudioEngine.playSfx("open");
+        Confetti.grandCelebration();
+
+        if (Array.isArray(gift.compliments)) {
+          // Unique Experience 2: Interactive 3D Compliment Card Deck
+          let cardIdx = 0;
+          const renderDeck = () => {
+            const line = gift.compliments[cardIdx];
+            modalInner.innerHTML = `
+              <div class="gift-cinematic-content">
+                <div class="gift-reveal-art-wrap">${illustration}</div>
+                <div class="gift-tag">${gift.tag} • Interactive Deck</div>
+                <h3 class="gift-reveal-heading">${gift.heading}</h3>
+                <button type="button" class="compliment-deck-card" id="deck-flip-btn" aria-label="Tap for next compliment">
+                  <span class="deck-counter">${cardIdx + 1} / ${gift.compliments.length}</span>
+                  <p class="deck-quote">“${line}”</p>
+                  <small class="deck-hint">Tap card to reveal next reminder →</small>
+                </button>
+              </div>
+            `;
+            const deckBtn = modalInner.querySelector("#deck-flip-btn");
+            if (deckBtn) {
+              deckBtn.addEventListener("click", () => {
+                cardIdx = (cardIdx + 1) % gift.compliments.length;
+                AudioEngine.playSfx("sparkle");
+                renderDeck();
+              });
+            }
+          };
+          renderDeck();
+        } else if (gift.effect === "shimmer") {
+          // Unique Experience 3: Sacred Wish Diya Token + Hidden Blessing
+          modalInner.innerHTML = `
+            <div class="gift-cinematic-content">
+              <div class="gift-reveal-art-wrap">${illustration}</div>
+              <div class="gift-tag">${gift.tag} • Golden Keepsake</div>
+              <h3 class="gift-reveal-heading">${gift.heading}</h3>
+              <p class="lead-copy" style="margin:0 auto 1.2rem;">${gift.body}</p>
+              <button type="button" class="btn-secondary" id="gift-wish-spark-btn">
+                🪔 Send a Silent Wish &amp; Golden Sparkles
+              </button>
+            </div>
+          `;
+          const wishBtn = modalInner.querySelector("#gift-wish-spark-btn");
+          if (wishBtn) {
+            wishBtn.addEventListener("click", () => {
+              AudioEngine.playSfx("bell");
+              Confetti.burst({ x: window.innerWidth / 2, y: window.innerHeight * 0.45, count: 55, theme: "shimmer", spread: 11 });
+              wishBtn.textContent = "✨ Wish sent with warmth & grace!";
+              wishBtn.disabled = true;
+            });
+          }
+        } else {
+          // Unique Experience 1: Heartfelt Blessing Scroll
+          modalInner.innerHTML = `
+            <div class="gift-cinematic-content">
+              <div class="gift-reveal-art-wrap">${illustration}</div>
+              <div class="gift-tag">${gift.tag} • Heartfelt Scroll</div>
+              <h3 class="gift-reveal-heading">${gift.heading}</h3>
+              <div class="gift-scroll-sheet">
+                <p>${gift.body}</p>
+              </div>
+            </div>
+          `;
+        }
+      }, 650);
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeGiftModal);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeGiftModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        closeGiftModal();
+      }
+    });
 
     function showGiftContent(gift) {
       const illustration = GIFT_ILLUSTRATIONS[gift.effect] || GIFT_ILLUSTRATIONS.hearts;
@@ -537,7 +675,7 @@
     gifts.forEach((gift) => {
       const slot = document.createElement("button");
       slot.type = "button";
-      slot.className = "gift-slot";
+      slot.className = "gift-slot tilt-3d";
       slot.dataset.theme = gift.theme || "blush";
       slot.dataset.effect = gift.effect || "hearts";
       slot.setAttribute("aria-label", `Open ${gift.tag}: ${gift.title}`);
@@ -560,7 +698,7 @@
           </div>
         </div>
         <h3 class="gift-title">${gift.title}</h3>
-        <span class="gift-status">Tap to unwrap ✨</span>
+        <span class="gift-status">Tap for cinematic reveal ✨</span>
       `;
 
       slot.addEventListener("click", () => {
@@ -568,22 +706,23 @@
         opened.add(gift.id);
         slot.classList.add("is-opened");
         const status = slot.querySelector(".gift-status");
-        if (status) status.textContent = "Unwrapped • Tap to view again";
+        if (status) status.textContent = "Unwrapped • Tap to replay reveal";
 
         spawnGiftBurstIcons(slot, gift.effect);
-        AudioEngine.playSfx(firstTime ? "open" : "sparkle");
-
-        const rect = slot.getBoundingClientRect();
-        Confetti.burst({
-          x: rect.left + rect.width / 2,
-          y: rect.top + rect.height * 0.36,
-          count: firstTime ? 48 : 18,
-          theme: gift.effect || "celebration",
-          spread: 8.5
-        });
-
         showGiftContent(gift);
         updateCounter();
+        openCinematicGiftModal(gift);
+
+        if (firstTime) {
+          const rect = slot.getBoundingClientRect();
+          Confetti.burst({
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height * 0.36,
+            count: 30,
+            theme: gift.effect || "celebration",
+            spread: 8
+          });
+        }
       });
 
       grid.appendChild(slot);
@@ -1477,6 +1616,150 @@
     return { init, start, stop, grandShow };
   })();
 
+  /* ------------------------------------------------------------------------
+     SCREEN 10: Sacred Spiritual Blessings Sanctuary (Deities + Interactive Diyas)
+     ------------------------------------------------------------------------ */
+  const DEITY_EMBLEMS = {
+    ganesh: `
+      <svg viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="rgba(255,232,188,0.5)" stroke="#d9a157" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#e4b777" stroke-width="1.2"/>
+        <text x="50" y="61" text-anchor="middle" font-size="40" fill="#b45f2a" font-family="Georgia, serif">ॐ</text>
+      </svg>`,
+    "radha-krishna": `
+      <svg viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="rgba(220,236,252,0.55)" stroke="#7fa2d8" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <path d="M22 68L78 36" stroke="#c89242" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="38" cy="59" r="1.8" fill="#5d3b14"/>
+        <circle cx="48" cy="53" r="1.8" fill="#5d3b14"/>
+        <circle cx="58" cy="47" r="1.8" fill="#5d3b14"/>
+        <ellipse cx="64" cy="29" rx="11" ry="16" transform="rotate(28 64 29)" fill="#3b9a8e"/>
+        <ellipse cx="64" cy="29" rx="6" ry="9" transform="rotate(28 64 29)" fill="#2b55a8"/>
+        <circle cx="64" cy="28" r="3.4" fill="#f7cb6a"/>
+      </svg>`,
+    shiva: `
+      <svg viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="rgba(226,220,248,0.55)" stroke="#8b7cc6" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <path d="M50 18V82" stroke="#6c5aa4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M35 28C34 45 42 48 50 48C58 48 66 45 65 28" fill="none" stroke="#6c5aa4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M62 24A14 14 0 1 1 62 42A10 10 0 1 0 62 24Z" fill="#e6b86a" opacity="0.9"/>
+        <path d="M26 70L50 56L74 70" fill="none" stroke="#9987ce" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+      </svg>`,
+    "lakshmi-saraswati": `
+      <svg viewBox="0 0 100 100" width="76" height="76" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="rgba(255,224,234,0.6)" stroke="#d987a6" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <path d="M50 26C56 38 56 50 50 62C44 50 44 38 50 26Z" fill="#e984a8"/>
+        <path d="M30 40C42 42 48 50 50 62C38 58 32 50 30 40Z" fill="#f3a8c4"/>
+        <path d="M70 40C58 42 52 50 50 62C62 58 68 50 70 40Z" fill="#f3a8c4"/>
+        <path d="M22 54C36 52 44 56 50 64C36 66 26 62 22 54Z" fill="#f8c8d9"/>
+        <path d="M78 54C64 52 56 56 50 64C64 66 74 62 78 54Z" fill="#f8c8d9"/>
+        <ellipse cx="50" cy="70" rx="22" ry="4.5" fill="#e4b36c" opacity="0.72"/>
+      </svg>`
+  };
+
+  function initBlessings(config) {
+    const grid = document.getElementById("deities-grid");
+    const panel = document.getElementById("blessing-detail-panel");
+    const diyaTray = document.getElementById("diya-tray");
+    const diyaStatus = document.getElementById("diya-status-pill");
+    const cfg = config.blessings;
+    if (!grid || !cfg) return;
+
+    const deities = cfg.deities || [];
+    grid.innerHTML = "";
+    deities.forEach((d) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "deity-card tilt-3d";
+      card.dataset.deity = d.id;
+      card.innerHTML = `
+        <div class="deity-halo" aria-hidden="true"></div>
+        <div class="deity-emblem">${DEITY_EMBLEMS[d.id] || DEITY_EMBLEMS.ganesh}</div>
+        <h3 class="deity-name">${d.name}</h3>
+        <span class="deity-role">${d.role}</span>
+        <span class="deity-mantra">${d.mantra}</span>
+      `;
+      card.addEventListener("click", () => {
+        grid.querySelectorAll(".deity-card").forEach((c) => c.classList.remove("is-blessed"));
+        card.classList.add("is-blessed");
+        AudioEngine.playSfx("bell");
+
+        const rect = card.getBoundingClientRect();
+        Confetti.burst({
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height * 0.35,
+          count: 26,
+          theme: "shimmer",
+          spread: 6.5
+        });
+
+        if (panel) {
+          panel.innerHTML = `
+            <span class="blessing-mantra-lg">${d.mantra}</span>
+            <h4 class="blessing-title">${d.name} — Blessing for Sakshi</h4>
+            <p class="blessing-body">${d.blessing}</p>
+          `;
+          panel.classList.remove("is-visible");
+          void panel.offsetWidth;
+          panel.classList.add("is-visible");
+        }
+      });
+      grid.appendChild(card);
+    });
+
+    // Interactive Brass/Earthen Diya Tray
+    if (diyaTray) {
+      const total = cfg.diyaCount || 5;
+      let lit = 0;
+      diyaTray.innerHTML = "";
+      const updateDiyaStatus = () => {
+        if (diyaStatus) {
+          diyaStatus.textContent =
+            lit === total
+              ? "All 5 diyas are glowing — may divine light always guide Sakshi 🙏✨"
+              : `Tap each diya to light a prayer: ${lit} / ${total}`;
+        }
+      };
+
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "diya-btn";
+        btn.setAttribute("aria-label", `Light diya ${i + 1}`);
+        btn.innerHTML = `
+          <span class="diya-flame-wrap" aria-hidden="true">
+            <span class="diya-glow"></span>
+            <span class="diya-flame"></span>
+          </span>
+          <span class="diya-bowl" aria-hidden="true"></span>
+        `;
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("is-lit")) return;
+          btn.classList.add("is-lit");
+          lit += 1;
+          AudioEngine.playSfx("bell");
+          const r = btn.getBoundingClientRect();
+          Confetti.burst({
+            x: r.left + r.width / 2,
+            y: r.top + 8,
+            count: 14,
+            theme: "shimmer",
+            spread: 4.5
+          });
+          updateDiyaStatus();
+          if (lit === total) {
+            setTimeout(() => {
+              Confetti.celebrateSides();
+              showToast("Every diya glows brightly with blessings for Sakshi 🪔✨");
+            }, 260);
+          }
+        });
+        diyaTray.appendChild(btn);
+      }
+      updateDiyaStatus();
+    }
+  }
+
   window.BirthdayInteractions = {
     initCake,
     initJar,
@@ -1484,12 +1767,13 @@
     initQuiz,
     initScratch,
     initLetter,
+    initBlessings,
     Fireworks,
     onEnterScreen(screenNum) {
       if (screenNum === 8 && scratchController) {
         requestAnimationFrame(() => scratchController.paintIfFresh());
       }
-      if (screenNum === 10) {
+      if (screenNum === 11) {
         Fireworks.start();
       } else {
         Fireworks.stop();
