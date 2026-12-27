@@ -14,6 +14,18 @@ window.BIRTHDAY_CONFIG = {
   // Set to "" to always show the warm timeless greeting.
   birthdayMonthDay: "12-27",
 
+  // Privacy & QR Access Gate
+  // The website stays locked behind a private welcome screen until Sakshi either:
+  //   1. Opens the secret QR link containing `?access=<qrToken>`, OR
+  //   2. Enters `secretCode` manually on the lock screen (case-insensitive).
+  // Note: Because this is a static website with no backend server, this gate
+  // keeps casual visitors out politely while keeping setup simple.
+  privacy: {
+    gateEnabled: true,
+    qrToken: "sakshi-magic-27",
+    secretCode: "SAKSHI27"
+  },
+
   // Music Settings
   // Place your chosen MP3 file at the path below (recommended: soft instrumental).
   // If the file is missing, the website automatically plays a built-in gentle
@@ -52,91 +64,61 @@ window.BIRTHDAY_CONFIG = {
     celebrationHeadline: "Happy Birthday, Sakshi!"
   },
 
-  // Screen 4: Her Memory Gallery — UNLIMITED PHOTOS!
-  // Add as many items as you want below (7, 12, 30+ — there is no limit!).
-  // Just place the image files in assets/photos/ and append an entry here.
+  // Screen 4: Her Memory Gallery — UNLIMITED PHOTOS (15 slots ready + live Upload!)
+  // Replace assets/photos/sakshi-01.jpg ... sakshi-15.jpg or add unlimited more below.
   // Keep captions neutral until you write your own personal captions.
   gallery: {
-    eyebrow: "Hanging Memory Gallery",
+    eyebrow: "3D Hanging Memory Gallery",
     heading: "Little Frames for Sakshi",
     subtitle:
-      "A keepsake clothesline ready to hold unlimited favorite moments — hover or touch any photo to pause its row and peek closer.",
+      "Memories flowing gently on soft silk ribbons — hover or touch any photo to pause and bring it forward, or add unlimited new photos right here.",
     photos: [
-      {
-        src: "assets/photos/sakshi-01.jpg",
-        label: "Frame 01",
-        caption: "Add a favorite photo & personal caption in js/config.js",
-        dateLabel: "Memory 01",
-        rotation: -3.5
-      },
-      {
-        src: "assets/photos/sakshi-02.jpg",
-        label: "Frame 02",
-        caption: "Replace sakshi-02.jpg with a moment worth keeping",
-        dateLabel: "Memory 02",
-        rotation: 2.8
-      },
-      {
-        src: "assets/photos/sakshi-03.jpg",
-        label: "Frame 03",
-        caption: "Another chapter waiting for a real snapshot",
-        dateLabel: "Memory 03",
-        rotation: -2.1
-      },
-      {
-        src: "assets/photos/sakshi-04.jpg",
-        label: "Frame 04",
-        caption: "A sunlit spot reserved for a happy memory",
-        dateLabel: "Memory 04",
-        rotation: 3.4
-      },
-      {
-        src: "assets/photos/sakshi-05.jpg",
-        label: "Frame 05",
-        caption: "Replace sakshi-05.jpg inside assets/photos/",
-        dateLabel: "Memory 05",
-        rotation: -2.8
-      },
-      {
-        src: "assets/photos/sakshi-06.jpg",
-        label: "Frame 06",
-        caption: "Add more objects below for unlimited hanging photos!",
-        dateLabel: "Memory 06",
-        rotation: 2.0
-      }
-      // Example to add unlimited more photos:
-      // { src: "assets/photos/sakshi-07.jpg", label: "Frame 07", caption: "Your caption", dateLabel: "Memory 07", rotation: -2.5 },
+      { src: "assets/photos/sakshi-01.jpg", label: "Frame 01", caption: "Add a favorite photo & personal caption in js/config.js", dateLabel: "Memory 01", rotation: -3.5 },
+      { src: "assets/photos/sakshi-02.jpg", label: "Frame 02", caption: "Replace sakshi-02.jpg with a moment worth keeping", dateLabel: "Memory 02", rotation: 2.8 },
+      { src: "assets/photos/sakshi-03.jpg", label: "Frame 03", caption: "Another chapter waiting for a real snapshot", dateLabel: "Memory 03", rotation: -2.1 },
+      { src: "assets/photos/sakshi-04.jpg", label: "Frame 04", caption: "A sunlit spot reserved for a happy memory", dateLabel: "Memory 04", rotation: 3.4 },
+      { src: "assets/photos/sakshi-05.jpg", label: "Frame 05", caption: "Replace sakshi-05.jpg inside assets/photos/", dateLabel: "Memory 05", rotation: -2.8 },
+      { src: "assets/photos/sakshi-06.jpg", label: "Frame 06", caption: "A quiet smile waiting to be framed here", dateLabel: "Memory 06", rotation: 2.0 },
+      { src: "assets/photos/sakshi-07.jpg", label: "Frame 07", caption: "Add a favorite candid snapshot in assets/photos/", dateLabel: "Memory 07", rotation: -3.1 },
+      { src: "assets/photos/sakshi-08.jpg", label: "Frame 08", caption: "A special corner reserved for another memory", dateLabel: "Memory 08", rotation: 2.6 },
+      { src: "assets/photos/sakshi-09.jpg", label: "Frame 09", caption: "Replace sakshi-09.jpg anytime — no limit!", dateLabel: "Memory 09", rotation: -1.9 },
+      { src: "assets/photos/sakshi-10.jpg", label: "Frame 10", caption: "Keep growing this gallery year after year", dateLabel: "Memory 10", rotation: 3.0 },
+      { src: "assets/photos/sakshi-11.jpg", label: "Frame 11", caption: "A golden-hour moment waiting for its picture", dateLabel: "Memory 11", rotation: -2.4 },
+      { src: "assets/photos/sakshi-12.jpg", label: "Frame 12", caption: "Editable note — tell the story behind this frame", dateLabel: "Memory 12", rotation: 2.2 },
+      { src: "assets/photos/sakshi-13.jpg", label: "Frame 13", caption: "Another joyful chapter ready for your photo", dateLabel: "Memory 13", rotation: -3.2 },
+      { src: "assets/photos/sakshi-14.jpg", label: "Frame 14", caption: "Drop sakshi-14.jpg into assets/photos/", dateLabel: "Memory 14", rotation: 2.5 },
+      { src: "assets/photos/sakshi-15.jpg", label: "Frame 15", caption: "Add as many more frames as you wish!", dateLabel: "Memory 15", rotation: -2.0 }
     ]
   },
 
-  // Screen 5: The Happiness Jar (22 thoughtful notes)
+  // Screen 5: The Happiness Jar (22 deeply warm, emotional, memorable messages)
   jar: {
-    eyebrow: "For Ordinary & Bright Days Alike",
+    eyebrow: "Toys, Warmth & Honest Reminders",
     heading: "The Happiness Jar",
-    subtitle: "Tap the jar or pull a glowing note whenever you want a gentle reminder.",
+    subtitle: "Tap the glowing jar to draw a mystery toy companion and a note written from the heart.",
     notes: [
-      "You deserve all the happiness this world has to offer.",
-      "Never stop smiling; your smile is beautiful.",
-      "May every little dream find its way to you.",
-      "You are more special than you probably realize.",
-      "Keep shining, even on ordinary days.",
-      "May life surprise you with beautiful moments.",
-      "Always remember to be proud of yourself.",
-      "Good things take time, and the best chapters are still unfolding.",
-      "Your kindness leaves a quiet warmth wherever you go.",
-      "May your mornings feel light and your evenings feel peaceful.",
-      "Never dim your spark to fit inside someone else's expectations.",
-      "You are allowed to celebrate even the smallest victories.",
-      "Here's to laughter that makes you forget to check the time.",
-      "Trust how far you've already come and how brightly you can go.",
-      "May you always find calm in the middle of busy days.",
-      "The world genuinely feels gentler with thoughtful people like you.",
-      "Keep making space for the things that bring you quiet joy.",
-      "No rain lasts forever — clear pastel skies always return.",
-      "You deserve to be surrounded by genuine care and honest laughter.",
-      "May new adventures bring stories you'll love telling for years.",
-      "Take a deep breath — you are doing better than you think.",
-      "Keep being wonderfully, unmistakably yourself."
+      "You deserve a kind of happiness that feels peaceful, gentle, and completely unhurried.",
+      "Never forget how quietly your smile softens the heaviest days for the people lucky to know you.",
+      "May every silent prayer you've whispered find its way back to you in the most beautiful form.",
+      "You are deeply valued, wonderfully rare, and far more special than you ever give yourself credit for.",
+      "Even on quiet, ordinary days when nothing feels grand, your presence still makes life brighter.",
+      "May life surprise you with moments so sweet you catch yourself smiling at the memory months later.",
+      "Please pause and feel proud of every storm you survived with grace and every gentle step you took.",
+      "What is truly meant for you will never make you shrink — it will arrive with warmth, respect, and ease.",
+      "Your kindness echoes far beyond what you see; the world genuinely feels softer with you in it.",
+      "May your mornings wake up light with hope, and may your nights rest calm under protective grace.",
+      "Never dim your authentic spark to fit inside someone else's small idea of who you should be.",
+      "You deserve celebrations for the small brave things you do quietly, not just the big milestones.",
+      "Here's to effortless laughter that makes your cheeks ache and reminds you how sweet life can be.",
+      "Look at how far you've grown — the best chapters of your story are still waiting to be written.",
+      "May divine grace guard your peace whenever the world around you feels loud or rushed.",
+      "Thank you for simply being thoughtful, sincere, and beautifully yourself in an impatient world.",
+      "Keep choosing the dreams, friendships, and places that treat your heart with gentle care.",
+      "Every cloudy season passes — clearer pastel mornings and warmer sunlight always return to you.",
+      "You deserve genuine loyalty, honest words, warm comfort, and laughter that feels like home.",
+      "May new journeys hand you stories your future self will tell with sparkling eyes.",
+      "Take one slow breath right now — you are doing so much better than your worries tell you.",
+      "Keep shining softly, Sakshi. The blessings meant for you are already finding their path to your door."
     ]
   },
 
@@ -272,23 +254,63 @@ Wishing you a lifetime of happiness, laughter, and magical little moments.
 Happy Birthday, Sakshi! ❤️`
   },
 
-  // Screen 10: The Final Surprise
+  // Screen 10: Sacred Spiritual Blessings Sanctuary
+  blessings: {
+    eyebrow: "With Grace & Devotion",
+    heading: "Divine Blessings for Your New Year",
+    subtitle:
+      "Light the diyas and tap each sacred card to receive heartfelt prayers and timeless grace for Sakshi's journey ahead.",
+    diyaCount: 5,
+    deities: [
+      {
+        id: "ganesh",
+        name: "Shri Ganesh Ji",
+        role: "Auspicious Beginnings & Wisdom",
+        mantra: "ॐ गं गणपतये नमः",
+        blessing:
+          "May Lord Ganesha gently clear every obstacle from your path, bless every new beginning with clarity and success, and fill your life with wisdom, laughter, and steady peace."
+      },
+      {
+        id: "radha-krishna",
+        name: "Radha-Krishna",
+        role: "Pure Joy, Harmony & Grace",
+        mantra: "राधे कृष्णाय नमः",
+        blessing:
+          "May the serene melody of Shri Krishna's flute and the pure grace of Radha Rani fill your heart with selfless joy, gentle beauty, lasting peace, and moments that feel truly blessed."
+      },
+      {
+        id: "shiva",
+        name: "Mahadev",
+        role: "Inner Strength & Protection",
+        mantra: "ॐ नमः शिवाय",
+        blessing:
+          "May Bholenath always surround you with calm strength, unwavering courage, fearless faith, and quiet serenity — guiding you gracefully through every chapter ahead."
+      },
+      {
+        id: "lakshmi-saraswati",
+        name: "Maa Lakshmi & Saraswati",
+        role: "Light, Knowledge & Abundance",
+        mantra: "ॐ श्रीं ह्रीं सरस्वत्यै नमः",
+        blessing:
+          "May Maa Saraswati illuminate your mind with brilliance and purpose, and may Maa Lakshmi bless your days with abundance, warmth, prosperity, and a home always filled with light."
+      }
+    ]
+  },
+
+  // Screen 11: The Final Surprise
   finale: {
     whisper: "One Last Thing...",
     heading: "HAPPY BIRTHDAY SAKSHI!",
     paragraphs: [
       "Some surprises are temporary, but the happiness they create can stay in our hearts for a long time.",
       "I hope this little corner of the internet made your birthday a little more special.",
-      "Keep smiling, Sakshi. The world needs more of that smile. 💗"
+      "May every step of this new year stay protected by grace, warmed by smiles, and filled with magic. Keep smiling, Sakshi. 💗"
     ]
   },
 
   // QR Invitation Card Settings (qr-card.html)
-  // IMPORTANT: Leave publicUrl empty until the website is deployed to a REAL public URL.
-  // Once deployed (e.g. https://happy-birthday-sakshi.netlify.app), update publicUrl
-  // and place the generated scannable QR image at assets/images/birthday-qr.png.
   qr: {
-    publicUrl: "",
+    publicUrl: "https://birthday-surprise-nine-eta.vercel.app/",
     imagePath: "assets/images/birthday-qr.png",
     cardLines: [
       "A little surprise, made just for you.",
@@ -297,7 +319,7 @@ Happy Birthday, Sakshi! ❤️`
     ]
   },
 
-  // Chapter Titles for Progress Map
+  // Chapter Titles for Progress Map (11 Connected Chapters)
   chapters: [
     { num: 1, title: "Secret Invitation", icon: "mail" },
     { num: 2, title: "Welcome", icon: "sparkles" },
@@ -305,10 +327,11 @@ Happy Birthday, Sakshi! ❤️`
     { num: 4, title: "Memory Gallery", icon: "image" },
     { num: 5, title: "Happiness Jar", icon: "heart" },
     { num: 6, title: "Mystery Gifts", icon: "gift" },
-    { num: 7, title: "Birthday Quiz", icon: "star" },
+    { num: 7, title: "Dream Quiz", icon: "star" },
     { num: 8, title: "Scratch Surprise", icon: "wand" },
     { num: 9, title: "Birthday Letter", icon: "feather" },
-    { num: 10, title: "Night Sky Finale", icon: "moon" }
+    { num: 10, title: "Divine Blessings", icon: "diya" },
+    { num: 11, title: "Night Sky Finale", icon: "moon" }
   ]
 };
 

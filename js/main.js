@@ -8,12 +8,13 @@
     getDateGreeting,
     initAmbient,
     initCustomCursor,
+    initParallax3D,
     Confetti,
     AudioEngine,
     showToast
   } = window.BirthdayUtils;
 
-  const totalScreens = 10;
+  const totalScreens = 11;
   let currentScreen = 1;
   let visited = new Set([1]);
   let isTransitioning = false;
@@ -79,7 +80,14 @@
     setText("letter-heading", config.letter.heading);
     setText("letter-seal-char", config.letter.sealInitial || "S");
 
-    // Screen 10
+    // Screen 10: Sacred Blessings Sanctuary
+    if (config.blessings) {
+      setText("blessings-eyebrow", config.blessings.eyebrow);
+      setText("blessings-heading", config.blessings.heading);
+      setText("blessings-subtitle", config.blessings.subtitle);
+    }
+
+    // Screen 11: Night Sky Grand Finale
     setText("finale-whisper", config.finale.whisper);
     setText("finale-heading", config.finale.heading);
     const finParas = document.getElementById("finale-paragraphs");
@@ -141,7 +149,8 @@
     const showChrome = currentScreen > 1;
     if (topHud) topHud.classList.toggle("is-visible", showChrome);
     if (bottomNav) bottomNav.classList.toggle("is-visible", showChrome);
-    document.body.classList.toggle("night-mode", currentScreen === 10);
+    document.body.classList.toggle("night-mode", currentScreen === 11);
+    document.body.classList.toggle("blessings-mode", currentScreen === 10);
 
     const chapter = config.chapters[currentScreen - 1];
     if (stepCount) stepCount.textContent = `${String(currentScreen).padStart(2, "0")} / ${totalScreens}`;
@@ -370,12 +379,91 @@
     if (loader) loader.classList.add("is-hidden");
   }
 
+  function initPrivacyGate() {
+    const gate = document.getElementById("privacy-gate");
+    const form = document.getElementById("privacy-gate-form");
+    const input = document.getElementById("privacy-code-input");
+    const errorEl = document.getElementById("privacy-error");
+    const privacy = config.privacy;
+
+    if (!gate || !privacy || !privacy.gateEnabled) {
+      if (gate) gate.classList.add("is-unlocked");
+      return;
+    }
+
+    const storageKey = "sakshi_birthday_unlocked_v1";
+    const params = new URLSearchParams(window.location.search);
+    const urlToken = (params.get("access") || "").trim();
+    const expectedToken = (privacy.qrToken || "").trim();
+    const expectedCode = (privacy.secretCode || "").trim().toUpperCase();
+
+    const unlock = (celebrate = false) => {
+      try {
+        sessionStorage.setItem(storageKey, "1");
+      } catch (err) {
+        // ignore storage restrictions
+      }
+      gate.classList.add("is-unlocked");
+      document.body.classList.remove("is-locked");
+      if (celebrate) {
+        AudioEngine.playSfx("open");
+        Confetti.celebrateSides();
+      }
+    };
+
+    // 1. Auto-unlock if scanned via the private QR link token
+    if (urlToken && expectedToken && urlToken === expectedToken) {
+      try {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+      } catch (err) {
+        // ignore file:// restrictions
+      }
+      unlock(false);
+      return;
+    }
+
+    // 2. Keep unlocked for the current browser tab session
+    try {
+      if (sessionStorage.getItem(storageKey) === "1") {
+        unlock(false);
+        return;
+      }
+    } catch (err) {
+      // ignore
+    }
+
+    // Lock experience until code/QR scan succeeds
+    document.body.classList.add("is-locked");
+
+    if (form && input) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = input.value.trim().toUpperCase();
+        if (entered && (entered === expectedCode || entered === expectedToken.toUpperCase())) {
+          if (errorEl) errorEl.textContent = "";
+          unlock(true);
+        } else {
+          if (errorEl) {
+            errorEl.textContent = "That code doesn't match — please scan your birthday card or try again.";
+          }
+          form.classList.remove("is-shake");
+          void form.offsetWidth;
+          form.classList.add("is-shake");
+          AudioEngine.playSfx("soft");
+        }
+      });
+    }
+  }
+
   function init() {
+    initPrivacyGate();
     hydrateCopy();
     buildNavigationUI();
     setupAudioBindings();
     initAmbient();
     initCustomCursor();
+    initParallax3D();
 
     window.BirthdayGallery.init(config);
     window.BirthdayInteractions.initCake(config);
@@ -384,6 +472,7 @@
     window.BirthdayInteractions.initQuiz(config);
     window.BirthdayInteractions.initScratch(config);
     window.BirthdayInteractions.initLetter(config);
+    window.BirthdayInteractions.initBlessings(config);
     window.BirthdayInteractions.Fireworks.init(config);
 
     bindEvents();
