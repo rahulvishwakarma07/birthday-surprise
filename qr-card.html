@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable QR Invitation Card — Sakshi</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --rose: #d96b8e;
+      --rose-deep: #b84a6e;
+      --lavender: #9b82d1;
+      --gold: #cf9b5a;
+      --ink: #3a2635;
+      --ink-soft: #6c5566;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 15%, #fce6ee 0%, transparent 45%),
+        radial-gradient(circle at 84% 85%, #ece3fb 0%, transparent 48%),
+        #fffaf6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      padding: 2rem 1rem;
+    }
+
+    .card-frame {
+      width: min(410px, 100%);
+      aspect-ratio: 5 / 7;
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, #fffdf9 0%, #fff2f6 52%, #f4eeff 100%);
+      border: 1.5px solid rgba(207, 155, 90, 0.45);
+      box-shadow: 0 28px 70px rgba(105, 52, 82, 0.16);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-inner {
+      flex: 1;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(217, 107, 142, 0.36);
+      padding: 1.8rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-corner {
+      position: absolute;
+      color: rgba(207, 155, 90, 0.58);
+      font-size: 1.25rem;
+    }
+    .card-corner.tl { top: 10px; left: 14px; }
+    .card-corner.tr { top: 10px; right: 14px; }
+    .card-corner.bl { bottom: 10px; left: 14px; }
+    .card-corner.br { bottom: 10px; right: 14px; }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .headline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-top: 0.5rem;
+    }
+
+    .qr-box {
+      width: 214px;
+      height: 214px;
+      padding: 12px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1.5px solid rgba(217, 107, 142, 0.25);
+      box-shadow: 0 12px 28px rgba(105, 52, 82, 0.1);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .scan-line {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .signature {
+      font-family: "Caveat", cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.1;
+    }
+
+    .url-caption {
+      font-size: 0.72rem;
+      color: #8c7385;
+      word-break: break-all;
+      min-height: 1em;
+    }
+
+    /* Helper Panel (hidden during print) */
+    .helper-panel {
+      width: min(520px, 100%);
+      padding: 1.25rem 1.4rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(217, 107, 142, 0.2);
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      box-shadow: 0 10px 26px rgba(96, 52, 77, 0.08);
+    }
+
+    .helper-panel h2 {
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .helper-panel code {
+      background: #f9edf1;
+      color: var(--rose-deep);
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+
+    .helper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1px solid rgba(217, 107, 142, 0.35);
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0;
+        min-height: 0;
+      }
+      .helper-panel { display: none !important; }
+      .card-frame {
+        box-shadow: none;
+        width: 127mm;
+        height: 178mm;
+        margin: 12mm auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="card-frame" aria-label="Printable birthday invitation card for Sakshi">
+    <div class="card-inner">
+      <span class="card-corner tl" aria-hidden="true">✦</span>
+      <span class="card-corner tr" aria-hidden="true">✦</span>
+      <span class="card-corner bl" aria-hidden="true">✦</span>
+      <span class="card-corner br" aria-hidden="true">✦</span>
+
+      <div>
+        <div class="eyebrow">A Secret Digital Keepsake</div>
+        <h1 class="headline" id="qr-line-1">A little surprise, made just for you.</h1>
+      </div>
+
+      <div class="qr-box">
+        <img id="qr-img" src="assets/images/qr-placeholder.svg" alt="QR Code placeholder awaiting hosted URL" />
+      </div>
+
+      <div>
+        <p class="scan-line" id="qr-line-2">Scan to unlock your birthday magic. 🎀</p>
+        <p class="signature" id="qr-line-3">Happy Birthday, Sakshi!</p>
+        <p class="url-caption" id="qr-url-label"></p>
+      </div>
+    </div>
+  </article>
+
+  <section class="helper-panel">
+    <h2>How to activate your real scannable QR code</h2>
+    <p id="helper-status">
+      No fake or localhost QR code is shown here. First deploy this folder to Netlify, Vercel, or GitHub Pages to get your real public <code>https://</code> URL.
+    </p>
+    <p style="margin-top:0.5rem;">
+      Then generate a high-contrast QR code for that live URL, save it as
+      <code>assets/images/birthday-qr.png</code>, and add the URL to <code>qr.publicUrl</code> in
+      <code>js/config.js</code>. Refresh this card and print it!
+    </p>
+    <div class="helper-actions">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF Card</button>
+      <a class="btn btn-secondary" href="index.html">Back to Surprise Website</a>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.BIRTHDAY_CONFIG && window.BIRTHDAY_CONFIG.qr;
+      if (!cfg) return;
+
+      if (cfg.cardLines && cfg.cardLines.length >= 3) {
+        document.getElementById("qr-line-1").textContent = cfg.cardLines[0];
+        document.getElementById("qr-line-2").textContent = cfg.cardLines[1];
+        document.getElementById("qr-line-3").textContent = cfg.cardLines[2];
+      }
+
+      const img = document.getElementById("qr-img");
+      const urlLabel = document.getElementById("qr-url-label");
+      const helperStatus = document.getElementById("helper-status");
+
+      const url = (cfg.publicUrl || "").trim();
+      const isValidPublicUrl =
+        url.startsWith("https://") ||
+        (url.startsWith("http://") && !url.includes("localhost") && !url.includes("127.0.0.1"));
+
+      if (isValidPublicUrl) {
+        urlLabel.textContent = url.replace(/^https?:\/\//, "");
+        helperStatus.textContent = "Live URL detected! Showing assets/images/birthday-qr.png if saved. Test scanning on your phone before printing.";
+        const testImg = new Image();
+        testImg.onload = function () {
+          img.src = cfg.imagePath;
+          img.alt = "Scannable QR code linking to " + url;
+        };
+        testImg.src = cfg.imagePath;
+      }
+    })();
+  </script>
+</body>
+</html>
+

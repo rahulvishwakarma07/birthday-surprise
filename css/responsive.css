@@ -1,0 +1,254 @@
+/* ==========================================================================
+   RESPONSIVE.CSS — Mobile, Tablet, Desktop & Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem 1.25rem;
+  }
+
+  .gifts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gifts-grid .gift-slot:last-child {
+    grid-column: 1 / -1;
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .jar-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .jar-note-panel {
+    text-align: center;
+  }
+
+  .note-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-hud {
+    top: 10px;
+    width: calc(100% - 16px);
+    padding: 0.45rem 0.55rem;
+  }
+
+  .hud-brand-text {
+    display: none;
+  }
+
+  .hud-progress-track {
+    width: 44px;
+  }
+
+  .hud-step-name {
+    max-width: 82px;
+  }
+
+  .audio-label-text {
+    display: none;
+  }
+
+  .screen {
+    padding: 5.2rem 1rem 5.4rem;
+    justify-content: flex-start;
+  }
+
+  .screen--invitation {
+    justify-content: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .screen--welcome,
+  .screen--finale {
+    justify-content: center;
+  }
+
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .gallery-grid.is-timeline::before {
+    left: 14px;
+    transform: none;
+  }
+
+  .gallery-grid.is-timeline .polaroid-card,
+  .gallery-grid.is-timeline .polaroid-card:nth-child(odd),
+  .gallery-grid.is-timeline .polaroid-card:nth-child(even) {
+    width: calc(100% - 34px);
+    align-self: flex-end;
+  }
+
+  .gallery-grid.is-timeline .polaroid-card:nth-child(odd)::after,
+  .gallery-grid.is-timeline .polaroid-card:nth-child(even)::after {
+    left: -26px;
+    right: auto;
+  }
+
+  .gifts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gifts-grid .gift-slot:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+
+  .cake-scene {
+    transform: scale(0.9);
+    transform-origin: center bottom;
+    margin-top: 1.2rem;
+  }
+
+  .balloon.b5,
+  .balloon.b6 {
+    display: none;
+  }
+
+  .lightbox-nav.prev {
+    left: 10px;
+    bottom: 20px;
+    top: auto;
+    transform: none;
+  }
+
+  .lightbox-nav.next {
+    right: 10px;
+    bottom: 20px;
+    top: auto;
+    transform: none;
+  }
+
+  .nav-dots {
+    gap: 0.25rem;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .nav-dot.is-active {
+    width: 16px;
+  }
+
+  .bottom-nav {
+    bottom: 12px;
+    padding: 0.38rem 0.45rem;
+  }
+
+  .scratch-card {
+    min-height: 240px;
+  }
+
+  .night-moon {
+    width: 58px;
+    height: 58px;
+    top: 72px;
+    right: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hud-step-name {
+    display: none;
+  }
+
+  .hud-progress-btn {
+    padding: 0.32rem 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .invite-envelope-wrap {
+    height: 192px;
+  }
+
+  .letter-paper {
+    padding: 1.5rem 1.15rem;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-layer,
+  .butterfly {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   UPGRADE RESPONSIVE POLISH
+   ========================================================================== */
+@media (max-width: 720px) {
+  .polaroid-card--hanging {
+    width: 184px;
+    flex: 0 0 184px;
+  }
+
+  .hanging-group {
+    gap: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .kawaii-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .quiz-recs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanging-track {
+    animation: none !important;
+  }
+
+  .hanging-viewport {
+    overflow-x: auto;
+  }
+
+  .kawaii-figure,
+  .gift-slot .gift-box,
+  .gift-reveal-art {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Birthday Surprise for Sakshi 💗</title>
+  <meta name="description" content="An interactive digital birthday surprise crafted especially for Sakshi." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Magical Loading Screen -->
+  <div class="loader-overlay" id="loader" role="status" aria-live="polite">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <svg class="loader-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+    <p class="loader-text">Preparing a little magic for Sakshi...</p>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Particles -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Night Sky Moon & Fireworks Canvas (Screen 10) -->
+  <div class="night-moon" aria-hidden="true"></div>
+  <canvas class="fireworks-canvas" id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Confetti Canvas -->
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Floating Top HUD (Shown from Screen 2 onward) -->
+  <header class="top-hud" id="top-hud" aria-label="Birthday Journey Controls">
+    <div class="hud-brand">
+      <div class="hud-monogram" aria-hidden="true">S</div>
+      <div class="hud-brand-text">
+        <span class="hud-brand-title" id="hud-brand-name">For Sakshi</span>
+        <span class="hud-brand-date" id="hud-date-label">Birthday Edition</span>
+      </div>
+    </div>
+
+    <button type="button" class="hud-progress-btn" id="hud-progress-btn" aria-label="Open chapter map">
+      <div class="hud-progress-meta">
+        <span class="hud-step-count" id="hud-step-count">01 / 10</span>
+        <span class="hud-step-name" id="hud-step-name">Secret Invitation</span>
+      </div>
+      <div class="hud-progress-track" aria-hidden="true">
+        <div class="hud-progress-fill" id="hud-progress-fill"></div>
+      </div>
+    </button>
+
+    <div class="hud-audio">
+      <button type="button" class="audio-pill" id="hud-audio-toggle" aria-label="Play or pause background music">
+        <span class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="audio-label-text" id="hud-audio-label">Music</span>
+      </button>
+
+      <button type="button" class="audio-icon-btn" id="hud-volume-btn" aria-label="Adjust volume" title="Volume">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="audio-icon-btn" id="hud-sfx-btn" aria-label="Toggle sound effects" title="Toggle chimes">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Volume Popover -->
+  <div class="volume-popover" id="volume-popover" aria-label="Music volume control">
+    <div class="volume-popover-head">
+      <span>Music Volume</span>
+      <span id="volume-percent-label">45%</span>
+    </div>
+    <input type="range" class="volume-slider" id="hud-volume-slider" min="0" max="100" value="45" aria-label="Volume percentage" />
+    <p class="volume-source-note" id="volume-source-note">Press Music to start the gentle birthday melody.</p>
+  </div>
+
+  <!-- Chapter Map Drawer -->
+  <div class="chapter-backdrop" id="chapter-backdrop"></div>
+  <aside class="chapter-drawer" id="chapter-drawer" aria-hidden="true" aria-label="Chapters">
+    <div class="chapter-drawer-head">
+      <h3>Your Birthday Journey</h3>
+      <button type="button" class="chapter-close-btn" id="chapter-close-btn" aria-label="Close chapters">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="chapter-grid" id="chapter-grid"></div>
+  </aside>
+
+  <!-- ======================================================================
+       MAIN 10-SCREEN INTERACTIVE JOURNEY
+       ====================================================================== -->
+  <main class="journey-stage">
+    <!-- SCREEN 1: THE SECRET BIRTHDAY INVITATION -->
+    <section class="screen screen--invitation is-active" id="screen-1" aria-label="The Secret Birthday Invitation">
+      <div class="screen-inner screen-inner--narrow">
+        <p class="invite-whisper" id="invite-whisper">Someone has prepared a little world just for you...</p>
+
+        <div
+          class="invite-envelope-wrap"
+          id="invite-envelope-wrap"
+          role="button"
+          tabindex="0"
+          aria-label="Open birthday invitation envelope"
+        >
+          <div class="invite-halo" aria-hidden="true"></div>
+          <span class="invite-sparkle s1" aria-hidden="true">✦</span>
+          <span class="invite-sparkle s2" aria-hidden="true">✧</span>
+          <span class="invite-sparkle s3" aria-hidden="true">✦</span>
+          <span class="invite-sparkle s4" aria-hidden="true">✧</span>
+
+          <div class="invite-envelope">
+            <div class="env-back"></div>
+            <div class="env-card-peek">
+              <span>For Sakshi</span>
+              <small>Birthday Surprise</small>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="invite-heading" id="invite-heading">Hey Sakshi! Something special is waiting for you. 💗</h1>
+        <div class="invite-date-pill" id="invite-date-text">Made with care for your birthday</div>
+
+        <div class="invite-cta-wrap">
+          <button type="button" class="btn-primary" id="unlock-btn">
+            <span id="invite-cta-text">Unlock Your Surprise</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: WELCOME TO HER SPECIAL WORLD -->
+    <section class="screen screen--welcome" id="screen-2" aria-label="Welcome to Her Special World">
+      <div class="screen-inner screen-inner--narrow">
+        <div class="glass-card welcome-card">
+          <span class="eyebrow" id="welcome-eyebrow">Chapter Two</span>
+          <h2 class="display-title display-title--hero welcome-reveal-line">
+            Welcome to Your Little World, <span class="gradient-name">Sakshi!</span>
+          </h2>
+          <p class="lead-copy" id="welcome-message" style="margin:0 auto;">
+            Today isn't just another day. It's a celebration of someone who makes this world a little more beautiful simply by being herself.
+          </p>
+
+          <!-- Visible Play/Pause Music Control Card -->
+          <div class="welcome-music-card">
+            <div class="welcome-music-row">
+              <div class="welcome-music-info">
+                <div class="music-disc" id="welcome-music-disc" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <strong id="welcome-music-title">Birthday Music Box</strong>
+                  <small id="welcome-music-sub">Tap play whenever you'd like soft music</small>
+                </div>
+              </div>
+              <button type="button" class="music-toggle-btn" id="welcome-music-btn">
+                <span>Play Music</span>
+              </button>
+            </div>
+            <div class="welcome-volume-row">
+              <span>Soft</span>
+              <input type="range" class="volume-slider" id="welcome-volume-slider" min="0" max="100" value="45" aria-label="Background music volume" />
+              <span>Loud</span>
+            </div>
+          </div>
+
+          <div class="journey-preview-chips" aria-hidden="true">
+            <span class="preview-chip">🎂 Interactive Cake</span>
+            <span class="preview-chip">📸 Scrapbook</span>
+            <span class="preview-chip">🫙 Happiness Jar</span>
+            <span class="preview-chip">🎁 3 Gifts</span>
+            <span class="preview-chip">💌 Letter</span>
+            <span class="preview-chip">🎆 Fireworks</span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" data-goto="3">
+              <span id="welcome-cta-text">Begin the Journey</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: THE BIRTHDAY CELEBRATION -->
+    <section class="screen" id="screen-3" aria-label="The Birthday Celebration">
+      <div class="screen-inner">
+        <div class="glass-card celebration-stage" id="celebration-stage">
+          <!-- Festive Bunting Garland (revealed on celebration!) -->
+          <div class="celebration-garland" id="celebration-garland" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Clickable Floating Balloons -->
+          <div class="balloon-field" id="balloon-field" aria-label="Floating birthday balloons">
+            <button type="button" class="balloon b1" aria-label="Pop blush balloon"></button>
+            <button type="button" class="balloon b2" aria-label="Pop lavender balloon"></button>
+            <button type="button" class="balloon b3" aria-label="Pop gold balloon"></button>
+            <button type="button" class="balloon b4" aria-label="Pop rose balloon"></button>
+            <button type="button" class="balloon b5" aria-label="Pop peach balloon"></button>
+            <button type="button" class="balloon b6" aria-label="Pop lilac balloon"></button>
+          </div>
+
+          <div class="celebration-content">
+            <span class="eyebrow" id="celebration-eyebrow">Make a Wish</span>
+            <h2 class="display-title celebration-title-glow" id="celebration-heading">Happy Birthday, Sakshi! 🎂</h2>
+            <p class="lead-copy" id="celebration-message" style="margin:0 auto;">
+              May your smile always remain this beautiful, your dreams find their way to reality, and your life be filled with countless reasons to celebrate.
+            </p>
+
+            <div class="candle-status-pill" id="candle-status">Tap each flame to blow out: 0 / 5</div>
+
+            <!-- Cinematic Animated Typography Reveal -->
+            <div class="celebration-hero-text" id="celebration-hero-text" aria-live="polite">
+              Happy Birthday, Sakshi!
+            </div>
+
+            <!-- Interactive Layered Cake -->
+            <div class="cake-scene" id="cake-scene" aria-label="Interactive birthday cake">
+              <div class="cake-aura" aria-hidden="true"></div>
+              <div class="cake-sparkle-layer" id="cake-sparkle-layer" aria-hidden="true"></div>
+              <div class="cake-candles" id="cake-candles"></div>
+              <div class="cake-tier cake-tier-top">
+                <div class="cake-icing"></div>
+                <div class="cake-pearls">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-tier cake-tier-bottom">
+                <div class="cake-icing"></div>
+                <div class="cake-pearls cake-pearls--gold">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-plate"></div>
+              <div class="cake-stand"></div>
+            </div>
+
+            <div class="wish-reveal-banner" id="wish-banner">
+              All candles out! Close your eyes and make a wish, Sakshi... ✨
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="replay-cake-btn">
+                ↺ Replay Celebration
+              </button>
+              <button type="button" class="btn-primary" data-goto="4">
+                Explore Memory Gallery →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: HER MEMORY GALLERY (UNLIMITED HANGING STRINGS + SCRAPBOOK + TIMELINE) -->
+    <section class="screen" id="screen-4" aria-label="Her Memory Gallery">
+      <div class="screen-inner screen-inner--wide">
+        <span class="eyebrow" id="gallery-eyebrow">Hanging Memory Gallery</span>
+        <h2 class="display-title" id="gallery-heading">Little Frames for Sakshi</h2>
+        <p class="lead-copy" id="gallery-subtitle">
+          A keepsake clothesline ready to hold unlimited favorite moments — hover or touch any photo to pause its row and peek closer.
+        </p>
+        <div class="candle-status-pill" id="gallery-count-pill">Unlimited scrapbook ready</div>
+
+        <div class="gallery-toolbar" role="tablist" aria-label="Gallery layout">
+          <button type="button" class="gallery-tab is-active" id="tab-hanging" role="tab" aria-selected="true">
+            Hanging Strings
+          </button>
+          <button type="button" class="gallery-tab" id="tab-scrapbook" role="tab" aria-selected="false">
+            Scrapbook Grid
+          </button>
+          <button type="button" class="gallery-tab" id="tab-timeline" role="tab" aria-selected="false">
+            Timeline View
+          </button>
+        </div>
+
+        <div class="gallery-hanging" id="gallery-hanging" aria-label="Photos hanging on decorative fairy-light strings"></div>
+        <div class="gallery-grid is-hidden" id="gallery-grid"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="5">
+            Open the Happiness Jar →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: THE HAPPINESS JAR -->
+    <section class="screen" id="screen-5" aria-label="The Happiness Jar">
+      <div class="screen-inner">
+        <span class="eyebrow" id="jar-eyebrow">For Ordinary &amp; Bright Days Alike</span>
+        <h2 class="display-title" id="jar-heading">The Happiness Jar</h2>
+        <p class="lead-copy" id="jar-subtitle">
+          Tap the jar or pull a glowing note whenever you want a gentle reminder.
+        </p>
+
+        <div class="glass-card" style="margin-top:1.6rem;">
+          <div class="jar-layout">
+            <div class="jar-stage">
+              <button type="button" class="jar-btn" id="happiness-jar-btn" aria-label="Pull a positive note from the Happiness Jar">
+                <div class="jar-lid" aria-hidden="true"></div>
+                <div class="jar-twine" aria-hidden="true"></div>
+                <div class="jar-glass" aria-hidden="true">
+                  <div class="jar-inner-glow"></div>
+                  <div class="jar-notes-pile" id="jar-notes-pile"></div>
+                  <div class="jar-shine"></div>
+                  <div class="jar-label">Happiness Jar</div>
+                </div>
+              </button>
+              <span class="jar-count" id="jar-count">Notes waiting inside: 22</span>
+            </div>
+
+            <div class="jar-note-panel">
+              <div class="note-parchment" id="note-parchment">
+                <div class="kawaii-row">
+                  <div class="kawaii-character-stage" id="kawaii-character-stage" aria-hidden="true"></div>
+                  <div class="note-copy-col">
+                    <span class="note-badge" id="note-badge">Ready when you are</span>
+                    <p class="kawaii-character-name" id="kawaii-character-name">Tap the jar to meet your cute buddies!</p>
+                  </div>
+                </div>
+                <p class="note-quote" id="note-quote">
+                  “Tap the glass jar to pull out a little glowing thought saved just for you.”
+                </p>
+              </div>
+              <div class="note-actions">
+                <button type="button" class="btn-primary" id="pull-note-btn">Pull a Note ✨</button>
+                <button type="button" class="btn-secondary" id="prev-note-btn" disabled>← Previous</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="6">
+            Unwrap Mystery Gifts →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: MYSTERY GIFT BOXES -->
+    <section class="screen" id="screen-6" aria-label="Mystery Gift Boxes">
+      <div class="screen-inner">
+        <span class="eyebrow">Three Little Surprises</span>
+        <h2 class="display-title">Mystery Gift Boxes</h2>
+        <p class="lead-copy">Each box hides something different. Tap to untie the ribbons and peek inside.</p>
+        <div class="candle-status-pill" id="gifts-counter">Gifts unwrapped: 0 / 3</div>
+
+        <div class="gifts-grid" id="gifts-grid"></div>
+        <div class="gift-reveal-box" id="gift-reveal-box" aria-live="polite"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="7">
+            Take the Mini Quiz →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: A LITTLE BIRTHDAY QUIZ -->
+    <section class="screen" id="screen-7" aria-label="A Little Birthday Quiz">
+      <div class="screen-inner screen-inner--narrow">
+        <span class="eyebrow" id="quiz-eyebrow">A Little Playful Pause</span>
+        <h2 class="display-title" id="quiz-heading">How Well Do You Know Your Birthday Surprise?</h2>
+        <p class="lead-copy" id="quiz-subtitle">Five lighthearted questions — zero pressure, just smiles.</p>
+
+        <div class="glass-card quiz-card">
+          <div class="quiz-progress-head">
+            <span id="quiz-step-label">Question 1 of 5</span>
+            <span id="quiz-score-label">Score: 0</span>
+          </div>
+          <div class="quiz-bar"><div class="quiz-bar-fill" id="quiz-bar-fill"></div></div>
+          <div id="quiz-body"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="8">
+            Reveal Scratch Card →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: SCRATCH-TO-REVEAL SURPRISE -->
+    <section class="screen" id="screen-8" aria-label="Scratch-to-Reveal Surprise">
+      <div class="screen-inner screen-inner--narrow">
+        <span class="eyebrow" id="scratch-eyebrow">A Little Hidden Reminder</span>
+        <h2 class="display-title" id="scratch-heading">Scratch to Reveal Your Surprise</h2>
+        <p class="lead-copy" id="scratch-subtitle">
+          Use your finger or cursor to gently brush away the shimmering foil.
+        </p>
+
+        <div class="scratch-shell">
+          <div class="scratch-card" id="scratch-card">
+            <div class="scratch-secret">
+              <div class="scratch-secret-art" aria-hidden="true">
+                <svg viewBox="0 0 120 82" width="106" height="72">
+                  <circle cx="60" cy="42" r="34" fill="#fde9f0"/>
+                  <rect x="33" y="44" width="54" height="22" rx="7" fill="#f3b2c8"/>
+                  <path d="M33 49Q42 56 51 49Q60 56 69 49Q78 56 87 49V45Q87 38 80 38H40Q33 38 33 45Z" fill="#fffdf9"/>
+                  <rect x="57" y="24" width="6" height="15" rx="2" fill="#e6b270"/>
+                  <path d="M60 12C64 17 64 22 60 24C56 22 56 17 60 12Z" fill="#ffbe5c"/>
+                  <path d="M22 25L24 29L28 31L24 33L22 37L20 33L16 31L20 29Z" fill="#b497ea"/>
+                  <path d="M97 22L99 26L103 28L99 30L97 34L95 30L91 28L95 26Z" fill="#e6b270"/>
+                </svg>
+              </div>
+              <p id="scratch-secret-text">
+                Here's a little reminder: You deserve beautiful things, beautiful moments, and beautiful people around you. Never settle for less than happiness.
+              </p>
+            </div>
+            <canvas class="scratch-canvas" id="scratch-canvas" aria-label="Scratch card surface"></canvas>
+          </div>
+        </div>
+
+        <div class="scratch-meta">
+          <span id="scratch-percent">Scratched: 0%</span>
+          <button type="button" class="btn-ghost" id="scratch-reveal-btn">Reveal Instantly</button>
+          <button type="button" class="btn-ghost" id="scratch-reset-btn">Scratch Again</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="9">
+            Open Your Birthday Letter →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: THE BIRTHDAY LETTER -->
+    <section class="screen" id="screen-9" aria-label="The Birthday Letter">
+      <div class="screen-inner screen-inner--narrow">
+        <span class="eyebrow" id="letter-eyebrow">Read Slowly</span>
+        <h2 class="display-title" id="letter-heading">A Letter For You</h2>
+
+        <div class="letter-stage">
+          <div class="letter-envelope-wrap" id="letter-envelope-wrap">
+            <button type="button" class="letter-envelope-btn" id="letter-envelope-btn" aria-label="Open sealed birthday letter">
+              <div class="letter-env-back"></div>
+              <div class="letter-env-front"></div>
+              <div class="letter-env-flap"></div>
+              <div class="letter-seal" id="letter-seal-char">S</div>
+            </button>
+            <p class="hand-note" style="margin-top:0.5rem;">Tap the wax seal to open your letter</p>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" aria-live="polite">
+            <span class="letter-corner tl" aria-hidden="true">❀</span>
+            <span class="letter-corner tr" aria-hidden="true">❀</span>
+            <span class="letter-corner bl" aria-hidden="true">❀</span>
+            <span class="letter-corner br" aria-hidden="true">❀</span>
+            <div class="letter-text" id="letter-text"></div>
+            <div class="btn-row" style="justify-content:flex-start; margin-top:1.4rem;">
+              <button type="button" class="btn-ghost" id="letter-skip-btn">Show Full Letter</button>
+              <button type="button" class="btn-ghost" id="letter-replay-btn">↺ Replay Typing</button>
+              <button type="button" class="btn-ghost" id="letter-fold-btn">Fold Back</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-goto="10">
+            One Last Surprise →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: THE FINAL SURPRISE -->
+    <section class="screen screen--finale" id="screen-10" aria-label="The Final Surprise">
+      <div class="screen-inner screen-inner--narrow">
+        <div class="finale-card">
+          <div class="finale-cake-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 96" width="96" height="76">
+              <ellipse cx="60" cy="84" rx="44" ry="8" fill="rgba(249,216,167,0.28)"/>
+              <rect x="26" y="54" width="68" height="28" rx="9" fill="#d9bef9"/>
+              <rect x="38" y="34" width="44" height="24" rx="8" fill="#f9c8da"/>
+              <path d="M38 40Q46 47 54 40Q60 47 68 40Q76 47 82 40V36Q82 32 76 32H44Q38 32 38 36Z" fill="#fffaf5"/>
+              <rect x="49" y="18" width="4.5" height="15" rx="2" fill="#ffd99a"/>
+              <rect x="57.7" y="14" width="4.5" height="19" rx="2" fill="#f497b8"/>
+              <rect x="66.5" y="18" width="4.5" height="15" rx="2" fill="#b79df0"/>
+              <path class="finale-flame" d="M51.2 9C54 13 54 16 51.2 18C48.5 16 48.5 13 51.2 9Z" fill="#ffe180"/>
+              <path class="finale-flame" d="M60 4C63 9 63 12 60 14C57 12 57 9 60 4Z" fill="#fff0b5"/>
+              <path class="finale-flame" d="M68.7 9C71.5 13 71.5 16 68.7 18C66 16 66 13 68.7 9Z" fill="#ffe180"/>
+            </svg>
+          </div>
+          <p class="finale-whisper" id="finale-whisper">One Last Thing...</p>
+          <h2 class="finale-heading" id="finale-heading">HAPPY BIRTHDAY SAKSHI!</h2>
+          <div class="finale-paragraphs" id="finale-paragraphs"></div>
+          <p class="finale-hint">✦ Tap anywhere on the night sky to launch a firework • Fireworks gently dance to the music ✦</p>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="more-fireworks-btn">
+              🎆 Grand Fireworks &amp; Music
+            </button>
+            <button type="button" class="btn-secondary" id="replay-experience-btn">
+              ↺ Replay Experience
+            </button>
+            <button type="button" class="btn-secondary" data-goto="4">
+              Memory Gallery
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Floating Navigation -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Screen navigation">
+    <button type="button" class="nav-arrow-btn" id="nav-prev-btn" aria-label="Previous screen">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <div class="nav-dots" id="nav-dots"></div>
+    <button type="button" class="nav-arrow-btn" id="nav-next-btn" aria-label="Next screen">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Lightbox Modal for Memory Gallery -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <div class="lightbox-card">
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-meta">
+        <div class="polaroid-tag" id="lightbox-tag"></div>
+        <p class="polaroid-caption" id="lightbox-caption"></p>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (ordered classic scripts so index.html works via file:// AND local/web server) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

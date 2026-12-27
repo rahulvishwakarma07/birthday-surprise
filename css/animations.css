@@ -1,0 +1,409 @@
+/* ==========================================================================
+   ANIMATIONS.CSS — Keyframes & Smooth Cinematic Transitions
+   ========================================================================== */
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes screenLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.985);
+  }
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeatSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.16);
+  }
+  32% {
+    transform: scale(1.02);
+  }
+  48% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes shimmerLoad {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.82) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+@keyframes flutterWing {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes balloonFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(-3deg);
+  }
+  33% {
+    transform: translateY(-48px) translateX(10px) rotate(3deg);
+  }
+  66% {
+    transform: translateY(-24px) translateX(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(0.92) rotate(2deg);
+  }
+  100% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-1deg);
+  }
+}
+
+@keyframes flameAura {
+  from {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translate(0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-6px, -24px) scale(1.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -48px) scale(2.6);
+  }
+}
+
+@keyframes jarShake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-7deg) translateY(-4px);
+  }
+  40% {
+    transform: rotate(6deg) translateY(-6px);
+  }
+  60% {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes noteBob {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-5px) rotate(calc(var(--r, 0deg) + 4deg));
+  }
+}
+
+@keyframes noteUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(42px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 32px), 48vh, 0) rotate(140deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 32px) * -0.4), 112vh, 0) rotate(280deg);
+  }
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--sway, 24px), -12vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes glideAcross {
+  0% {
+    transform: translate3d(-10vw, var(--start-y, 28vh), 0) scale(0.85);
+  }
+  25% {
+    transform: translate3d(26vw, calc(var(--start-y, 28vh) - 6vh), 0) scale(1) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(58vw, calc(var(--start-y, 28vh) + 5vh), 0) scale(0.9) rotate(-6deg);
+  }
+  75% {
+    transform: translate3d(84vw, calc(var(--start-y, 28vh) - 4vh), 0) scale(1.05) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(112vw, calc(var(--start-y, 28vh) + 2vh), 0) scale(0.85);
+  }
+}
+
+
+/* ==========================================================================
+   UPGRADE KEYFRAMES
+   ========================================================================== */
+@keyframes marqueeLTR {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marqueeRTL {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes polaroidSway {
+  from {
+    transform: rotate(calc(var(--tilt, 0deg) - 1.4deg));
+  }
+  to {
+    transform: rotate(calc(var(--tilt, 0deg) + 1.4deg));
+  }
+}
+
+@keyframes smokeTrailRise {
+  0% {
+    opacity: 0.72;
+    transform: translate(0, 0) scale(0.7);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translate(var(--drift-x, 8px), -26px) scale(1.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--drift-x, 8px) * 1.4), -58px) scale(2.8);
+  }
+}
+
+@keyframes cakeSparkRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 12px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 20px), -86px) scale(1.25);
+  }
+}
+
+@keyframes kawaiiBounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-6px) scale(1.02, 0.98); }
+}
+
+@keyframes kawaiiHop {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px) scale(0.98, 1.04); }
+  55% { transform: translateY(0) scale(1.04, 0.95); }
+}
+
+@keyframes kawaiiSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes kawaiiWave {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes earWiggleL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes earWiggleR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes giftIdleBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-1.5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-3px) rotate(1.5deg); }
+}
+
+@keyframes giftIconFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--gx, 0px)), var(--gy, -100px)) scale(1.25) rotate(var(--gr, 20deg));
+  }
+}
